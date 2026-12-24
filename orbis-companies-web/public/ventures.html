@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 Ventures — ORBIS Companies</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="page-light">
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="festive-strip">
+    <span>🎄 Merry Christmas from ORBIS Companies ✨</span>
+    <button type="button" class="fx-toggle" id="fxToggle">Pause Festive FX</button>
+  </div>
+  <div class="lights-row" id="lightsRow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/"><img class="brand-logo" src="/img/orbis-logo-animated.svg" alt="ORBIS Companies logo" /><span class="brand-serif">ORBIS COMPANIES</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/about" target="_blank" rel="noopener">About</a>
+        <a href="/ventures">Ventures</a>
+        <a href="/objectives" target="_blank" rel="noopener">Objectives</a>
+        <a href="/contact" target="_blank" rel="noopener">Communicate</a>
+        <a class="btn btn-festive btn-sm" href="/portal" target="_blank" rel="noopener">Portal &amp; Admin ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner reveal">
+      <div class="container">
+        <span class="tag tag-festive">Portfolio Window</span>
+        <h1>Our 10 Ventures &amp; Systems</h1>
+        <p>Select any venture to open its detailed view showing how it operates and its honest current stage.</p>
+      </div>
+    </section>
+
+    <section class="section reveal reveal-delay-1">
+      <div class="container">
+        <div class="grid-3" id="ventureGrid"></div>
+
+        <div style="margin-top:2.5rem;">
+          <div class="section-head" style="margin-bottom:1rem;">
+            <h2>How the Projects Work Together</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Need</th><th>ORBIS Project</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Host code, apps, databases and storage</td><td><strong>NEXORA CLOUD</strong></td></tr>
+                <tr><td>Peer-to-peer digital cash protocol (draft)</td><td><strong>BRX</strong></td></tr>
+                <tr><td>Assess land and plan</td><td><strong>AGRILAND / SoilScan</strong></td></tr>
+                <tr><td>Get intelligent guidance</td><td><strong>SPORA AI</strong></td></tr>
+                <tr><td>Get inputs, services and delivery</td><td><strong>AGROSPHERE</strong></td></tr>
+                <tr><td>Trade agricultural produce</td><td><strong>AGROTRADE</strong></td></tr>
+                <tr><td>Self-custody wallet &amp; signing safety</td><td><strong>SHIELD WALLET</strong></td></tr>
+                <tr><td>Investment &amp; fund management (model pending)</td><td><strong>AGROvest</strong></td></tr>
+                <tr><td>Protect against seasonal losses</td><td><strong>INSURANCE (upcoming)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong>ORBIS Companies</strong> &middot; Uganda &middot; Merry Christmas 2026</div>
+      <div><a href="/">← Back to Home</a></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="ventureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="tag" id="modalTag"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="icon-btn" id="modalClose" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p id="modalSummary"></p>
+      <ul class="clean-list" id="modalPoints"></ul>
+      <p style="margin-top:1rem;font-size:0.9rem;color:var(--muted);" id="modalStage"></p>
+      <div style="margin-top:1.25rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-festive" id="modalAskBtn">Message Admin in New Window ↗</button>
+        <button type="button" class="btn btn-ghost" id="modalDismissBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/fx.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>

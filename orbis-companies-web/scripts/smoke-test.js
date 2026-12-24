@@ -70,8 +70,13 @@ async function waitReady() {
     const home = await req("GET", "/");
     assert.strictEqual(home.status, 200);
     assert(home.text.includes("ORBIS Companies"));
-    const portal = await req("GET", "/portal");
-    assert.strictEqual(portal.status, 200);
+    for (const route of ["/about", "/ventures", "/objectives", "/contact", "/portal"]) {
+      const r = await req("GET", route);
+      assert.strictEqual(r.status, 200, `Expected 200 for ${route}`);
+    }
+    const svg = await req("GET", "/img/orbis-logo-animated.svg");
+    assert.strictEqual(svg.status, 200);
+    assert(svg.headers["content-type"].includes("image/svg+xml"));
 
     // 2. Needs admin setup initially (zero demo data)
     let boot = await req("GET", "/api/bootstrap");

@@ -751,8 +751,16 @@ async function handleApi(req, res, urlObj) {
 // --- Static File Server ---
 function serveStatic(req, res, urlObj) {
   let reqPath = decodeURIComponent(urlObj.pathname);
-  if (reqPath === "/") reqPath = "/index.html";
-  if (reqPath === "/portal" || reqPath === "/admin") reqPath = "/portal.html";
+  const routeMap = {
+    "/": "/index.html",
+    "/about": "/about.html",
+    "/ventures": "/ventures.html",
+    "/objectives": "/objectives.html",
+    "/contact": "/contact.html",
+    "/portal": "/portal.html",
+    "/admin": "/portal.html",
+  };
+  if (routeMap[reqPath]) reqPath = routeMap[reqPath];
 
   const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, "");
   const fullPath = path.join(PUBLIC_DIR, safePath);
