@@ -37,7 +37,7 @@ const VALID_VENTURES = new Set([
   "SHIELD WALLET",
   "AGROvest",
   "GREENROOM",
-  "INSURANCE",
+  "AGROSURE",
 ]);
 
 // --- Storage (atomic single-file JSON persistence, zero native build deps) ---

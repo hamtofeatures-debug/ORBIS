@@ -41,7 +41,7 @@ const VENTURES = [
     name: "SPORA AI",
     tag: "Intelligence",
     tagClass: "",
-    summary: "Agricultural intelligence system inside the ecosystem. Guides farmers to the next practical step inside AGRILAND and connected tools.",
+    summary: "Agricultural intelligence system of the ecosystem, to be integrated into other ORBIS projects. Guides farmers to the next practical step inside AGRILAND and connected tools.",
     points: [
       "Answers agricultural questions in plain language",
       "Connected to ecosystem workflows rather than standing alone",
@@ -110,7 +110,7 @@ const VENTURES = [
     stage: "Stage: Lightweight progressive web app; real-money play requires NLGRB licensing and 25+ verification."
   },
   {
-    name: "INSURANCE",
+    name: "AGROSURE",
     tag: "Upcoming",
     tagClass: "tag-upcoming",
     summary: "Upcoming venture aimed at helping farmers and agribusinesses protect livelihoods against seasonal losses.",
