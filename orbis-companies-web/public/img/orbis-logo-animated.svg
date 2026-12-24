@@ -1,31 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 175" role="img" aria-label="ORBIS Companies animated logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 175" role="img" aria-label="ORBIS Companies continuously rotating logo">
   <defs>
-    <linearGradient id="orbisBlue" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#0b2e6e">
-        <animate attributeName="stop-color" values="#0b2e6e;#1672c4;#0b2e6e" dur="4.5s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="50%" stop-color="#1787d9">
-        <animate attributeName="stop-color" values="#1787d9;#38bdf8;#1787d9" dur="4.5s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="100%" stop-color="#082454">
-        <animate attributeName="stop-color" values="#082454;#0f4c9c;#082454" dur="4.5s" repeatCount="indefinite" />
-      </stop>
+    <linearGradient id="orbisBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072252" />
+      <stop offset="45%" stop-color="#1787d9" />
+      <stop offset="70%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0b2e6e" />
     </linearGradient>
 
     <linearGradient id="orbisGreen" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1c6e3d" />
+      <stop offset="0%" stop-color="#166534" />
       <stop offset="55%" stop-color="#4ea832" />
-      <stop offset="100%" stop-color="#84cc16" />
+      <stop offset="100%" stop-color="#a3e635" />
     </linearGradient>
 
     <radialGradient id="dotGlow" cx="35%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#bef264" />
+      <stop offset="0%" stop-color="#d9f99d" />
       <stop offset="55%" stop-color="#4ea832" />
-      <stop offset="100%" stop-color="#166534" />
+      <stop offset="100%" stop-color="#14532d" />
     </radialGradient>
 
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.2" result="blur" />
+    <filter id="softGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -33,36 +28,40 @@
     </filter>
   </defs>
 
-  <!-- Entire mark gently floats -->
+  <!-- Entire mark gently floats without any background box -->
   <g>
-    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="4s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="3.8s" repeatCount="indefinite" />
 
-    <!-- Back half of tilted green orbital arc -->
+    <!-- Tilted green orbit back arc -->
     <g transform="translate(90, 68) rotate(-22)">
-      <path d="M -56 0 A 56 17 0 0 1 56 0" fill="none" stroke="url(#orbisGreen)" stroke-width="5" stroke-linecap="round" opacity="0.6" />
+      <path d="M -57 0 A 57 18 0 0 1 57 0" fill="none" stroke="url(#orbisGreen)" stroke-width="5" stroke-linecap="round" opacity="0.6" />
     </g>
 
-    <!-- Blue Ring ("O") -->
-    <circle cx="90" cy="68" r="36" fill="none" stroke="url(#orbisBlue)" stroke-width="15" />
-    <!-- Subtle inner shimmer ring -->
-    <circle cx="90" cy="68" r="36" fill="none" stroke="#bae6fd" stroke-width="1.5" opacity="0.45" stroke-dasharray="28 198">
-      <animateTransform attributeName="transform" type="rotate" from="0 90 68" to="360 90 68" dur="7s" repeatCount="indefinite" />
-    </circle>
-
-    <!-- Front half of tilted green orbital arc + orbiting green dot -->
-    <g transform="translate(90, 68) rotate(-22)">
-      <path id="frontOrbit" d="M 56 0 A 56 17 0 0 1 -56 0" fill="none" stroke="url(#orbisGreen)" stroke-width="6.5" stroke-linecap="round" filter="url(#softGlow)" />
-      <!-- Continuous full-ellipse orbit for the green node -->
-      <circle r="7.2" fill="url(#dotGlow)" filter="url(#softGlow)">
-        <animateMotion dur="4.2s" repeatCount="indefinite" path="M -56 0 A 56 17 0 1 0 56 0 A 56 17 0 1 0 -56 0" />
-        <animate attributeName="r" values="6.5;8.2;6.5" dur="2.1s" repeatCount="indefinite" />
-      </circle>
+    <!-- Continuously rotating big blue circle ("O") with bright arc so spin is clearly visible -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 90 68" to="360 90 68" dur="5.5s" repeatCount="indefinite" />
+      <circle cx="90" cy="68" r="36" fill="none" stroke="url(#orbisBlue)" stroke-width="15" />
+      <circle cx="90" cy="68" r="36" fill="none" stroke="#bae6fd" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="48 178" opacity="0.85" />
+      <circle cx="90" cy="68" r="36" fill="none" stroke="#082047" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="28 198" stroke-dashoffset="110" opacity="0.65" />
     </g>
 
-    <!-- Geometric uppercase ORBIS wordmark -->
-    <text x="90" y="146" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="5" fill="#0d2240">
+    <!-- Tilted green orbit front arc + continuously rotating green ball along the orbit -->
+    <g transform="translate(90, 68) rotate(-22)">
+      <path d="M 57 0 A 57 18 0 0 1 -57 0" fill="none" stroke="url(#orbisGreen)" stroke-width="6.5" stroke-linecap="round" filter="url(#softGlow)" />
+      <!-- Green ball continuously orbits around the circle AND spins on its own axis -->
+      <g>
+        <animateMotion dur="3.2s" repeatCount="indefinite" path="M -57 0 A 57 18 0 1 0 57 0 A 57 18 0 1 0 -57 0" />
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.6s" repeatCount="indefinite" />
+          <circle cx="0" cy="0" r="8" fill="url(#dotGlow)" filter="url(#softGlow)" />
+          <circle cx="-2.4" cy="-2.4" r="2.1" fill="#f7fee7" opacity="0.9" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Upright geometric uppercase ORBIS wordmark -->
+    <text x="90" y="148" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="5" fill="#0d2240">
       ORBIS
-      <animate attributeName="opacity" values="0.92;1;0.92" dur="3.6s" repeatCount="indefinite" />
     </text>
   </g>
 </svg>

@@ -1144,7 +1144,7 @@ textarea {
   object-fit: contain;
   background: transparent;
   filter: drop-shadow(0 3px 8px rgba(15, 41, 30, 0.25));
-  animation: logoWave 3.6s ease-in-out infinite;
+  animation: floatSlow 4.2s ease-in-out infinite;
   transform-origin: 50% 75%;
 }
 
@@ -1165,7 +1165,7 @@ textarea {
   object-fit: contain;
   background: transparent;
   filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.7)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.22));
-  animation: logoWave 3.8s ease-in-out infinite;
+  animation: floatSlow 4.5s ease-in-out infinite;
   transform-origin: 50% 78%;
 }
 
