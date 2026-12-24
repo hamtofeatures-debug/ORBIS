@@ -3,11 +3,13 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
 const crypto = require("crypto");
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "0.0.0.0";
-const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, "data"));
+const DEFAULT_DATA_DIR = process.env.VERCEL ? path.join(os.tmpdir(), "orbis-data") : path.join(__dirname, "data");
+const DATA_DIR = path.resolve(process.env.DATA_DIR || DEFAULT_DATA_DIR);
 const STORE_FILE = path.join(DATA_DIR, "orbis_store.json");
 const PUBLIC_DIR = path.join(__dirname, "public");
 const SESSION_COOKIE = "orbis_sid";
@@ -796,6 +798,12 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => {
+const onListen = () => {
   console.log(`ORBIS Companies server listening at http://${HOST}:${PORT}`);
-});
+};
+
+if (process.env.VERCEL) {
+  server.listen(PORT, onListen);
+} else {
+  server.listen(PORT, HOST, onListen);
+}
