@@ -1135,3 +1135,147 @@ textarea {
   color: #1f8a4c;
   text-align: center;
 }
+
+/* Transparent PNG Animated Logo (Zero Background Box) */
+.brand-logo-png {
+  width: 44px;
+  height: 42px;
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 3px 8px rgba(15, 41, 30, 0.25));
+  animation: logoWave 3.6s ease-in-out infinite;
+  transform-origin: 50% 75%;
+}
+
+.hero-logo-floating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0.5rem 0 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.hero-logo-floating img {
+  width: 138px;
+  height: 130px;
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.7)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.22));
+  animation: logoWave 3.8s ease-in-out infinite;
+  transform-origin: 50% 78%;
+}
+
+@keyframes logoWave {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg) scale(1);
+  }
+  25% {
+    transform: translateY(-6px) rotate(3deg) scale(1.03);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-2deg) scale(1.01);
+  }
+  75% {
+    transform: translateY(-8px) rotate(2.5deg) scale(1.04);
+  }
+}
+
+/* Continuous Wallet-Emerge + Constant Waving Name */
+.wallet-slot {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0.12rem 0.2rem;
+  border-left: 3px solid rgba(31, 138, 76, 0.65);
+  position: relative;
+}
+
+.wallet-slot-hero {
+  border-left: none;
+  border-bottom: 2px solid rgba(255, 227, 155, 0.85);
+  padding: 0.25rem 0.45rem 0.2rem;
+  margin-top: 0.35rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.wallet-emerge {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: walletSlideLoop 5.2s ease-in-out infinite;
+}
+
+.wallet-slot-hero .wallet-emerge {
+  animation: walletRiseLoop 5s ease-in-out infinite;
+}
+
+@keyframes walletSlideLoop {
+  0% {
+    transform: translateX(-105%);
+    opacity: 0;
+  }
+  18% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  76% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  94% {
+    transform: translateX(-105%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-105%);
+    opacity: 0;
+  }
+}
+
+@keyframes walletRiseLoop {
+  0% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  78% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  95% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+}
+
+.wave-char {
+  display: inline-block;
+  animation: waveChar 1.9s ease-in-out infinite;
+}
+
+@keyframes waveChar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-2deg); }
+  75% { transform: translateY(3px) rotate(2deg); }
+}
+
+.brand-serif-hero {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #ffe39b;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 0.96rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}

@@ -74,6 +74,9 @@ async function waitReady() {
       const r = await req("GET", route);
       assert.strictEqual(r.status, 200, `Expected 200 for ${route}`);
     }
+    const png = await req("GET", "/img/orbis-logo-transparent.png");
+    assert.strictEqual(png.status, 200);
+    assert(png.headers["content-type"].includes("image/png"));
     const svg = await req("GET", "/img/orbis-logo-animated.svg");
     assert.strictEqual(svg.status, 200);
     assert(svg.headers["content-type"].includes("image/svg+xml"));

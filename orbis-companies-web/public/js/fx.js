@@ -61,4 +61,18 @@
       applyPaused(next);
     });
   }
+
+  // Split .wave-name text into individually waving characters
+  document.querySelectorAll(".wave-name").forEach((el) => {
+    const raw = el.textContent;
+    el.textContent = "";
+    [...raw].forEach((ch, idx) => {
+      const span = document.createElement("span");
+      span.className = "wave-char";
+      span.textContent = ch === " " ? "\u00A0" : ch;
+      span.style.animationDelay = `${(idx % 14) * 0.09}s`;
+      el.appendChild(span);
+    });
+  });
+
 })();
