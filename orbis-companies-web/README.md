@@ -30,6 +30,8 @@ There are **no hardcoded passwords or demo accounts**. On first boot, either:
 | `SECURE_COOKIES` | `false` (`true` when `NODE_ENV=production` and HTTPS) | Set `true` behind HTTPS/Traefik |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | unset | Optional initial admin creation on empty DB |
 
+On Vercel, data defaults to `/tmp/orbis-data`. Serverless filesystem storage is ephemeral; use persistent external storage for production data that must survive deployments.
+
 ## Deploy with Docker (e.g., NEXORA CLOUD)
 
 ```bash
