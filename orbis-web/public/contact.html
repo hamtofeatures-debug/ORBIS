@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Communicate &amp; Partner — ORBIS Companies</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="page-light">
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="festive-strip">
+    <span>🎄 Merry Christmas from ORBIS Companies ✨</span>
+    <button type="button" class="fx-toggle" id="fxToggle">Pause Festive FX</button>
+  </div>
+  <div class="lights-row" id="lightsRow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/"><img class="brand-logo-png" src="/img/orbis-logo-animated.svg" alt="ORBIS Companies logo" />
+        <span class="wallet-slot"><span class="wallet-emerge brand-serif wave-name">ORBIS COMPANIES</span></span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/about" target="_blank" rel="noopener">About</a>
+        <a href="/ventures" target="_blank" rel="noopener">Ventures</a>
+        <a href="/objectives" target="_blank" rel="noopener">Objectives</a>
+        <a href="/contact">Communicate</a>
+        <a class="btn btn-festive btn-sm" href="/portal" target="_blank" rel="noopener">Portal &amp; Admin ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner reveal">
+      <div class="container">
+        <span class="tag tag-festive">Direct Communication Window</span>
+        <h1>Inquiries, Partnerships &amp; Accounts</h1>
+        <p>Every message stays inside the website and goes straight to the ORBIS Admin inbox — no external email app required.</p>
+      </div>
+    </section>
+
+    <section class="section reveal reveal-delay-1">
+      <div class="container">
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-hub-tab="inquiry">General Inquiry</button>
+            <button type="button" class="tab-btn" data-hub-tab="partner">Partner With Us</button>
+            <button type="button" class="tab-btn" data-hub-tab="register">Create User / Partner Account</button>
+          </div>
+
+          <form id="hubMessageForm" class="form-grid">
+            <input type="hidden" id="hubType" value="inquiry" />
+            <div class="field">
+              <label for="hubName">Full Name</label>
+              <input id="hubName" type="text" required maxlength="100" placeholder="Your full name" />
+            </div>
+            <div class="field">
+              <label for="hubEmail">Email Address</label>
+              <input id="hubEmail" type="email" required maxlength="160" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="hubPhone">Phone (optional)</label>
+              <input id="hubPhone" type="text" maxlength="40" placeholder="Phone or WhatsApp number" />
+            </div>
+            <div class="field">
+              <label for="hubOrg">Organization (optional)</label>
+              <input id="hubOrg" type="text" maxlength="120" placeholder="Cooperative, company, NGO, university..." />
+            </div>
+            <div class="field">
+              <label for="hubVenture">Related Venture</label>
+              <select id="hubVenture">
+                <option>General / ORBIS Group</option>
+                <option>AGROSPHERE</option>
+                <option>BRX</option>
+                <option>AGRILAND / SoilScan</option>
+                <option>SPORA AI</option>
+                <option>AGROTRADE</option>
+                <option>NEXORA CLOUD</option>
+                <option>SHIELD WALLET</option>
+                <option>AGROvest</option>
+                <option>GREENROOM</option>
+                <option>AGROSURE</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hubSubject">Subject</label>
+              <input id="hubSubject" type="text" required maxlength="140" placeholder="What would you like to discuss?" />
+            </div>
+            <div class="field field-full">
+              <label for="hubBody">Message</label>
+              <textarea id="hubBody" required maxlength="4000" placeholder="Write your message or partnership proposal here..."></textarea>
+            </div>
+            <div class="field field-full" style="flex-direction:row;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="hubSubmitBtn">Send Inquiry Inside Website</button>
+              <a class="btn btn-ghost" href="/portal" target="_blank" rel="noopener">Open Portal / Track Code ↗</a>
+            </div>
+          </form>
+
+          <form id="hubRegisterForm" class="form-grid hidden">
+            <div class="field">
+              <label for="regName">Full Name</label>
+              <input id="regName" type="text" required maxlength="100" placeholder="Your full name" />
+            </div>
+            <div class="field">
+              <label for="regEmail">Email Address</label>
+              <input id="regEmail" type="email" required maxlength="160" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="regRole">Account Type</label>
+              <select id="regRole">
+                <option value="user">User (General Member)</option>
+                <option value="partner">Partner / Organization</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="regOrg">Organization (optional)</label>
+              <input id="regOrg" type="text" maxlength="120" placeholder="Organization name" />
+            </div>
+            <div class="field">
+              <label for="regPhone">Phone (optional)</label>
+              <input id="regPhone" type="text" maxlength="40" placeholder="Contact number" />
+            </div>
+            <div class="field">
+              <label for="regPassword">Password (8+ characters)</label>
+              <input id="regPassword" type="password" required minlength="8" placeholder="Create a strong password" />
+            </div>
+            <div class="field field-full">
+              <button type="submit" class="btn btn-festive">Create Account &amp; Enter Messaging Portal</button>
+            </div>
+          </form>
+
+          <div id="hubFeedback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong>ORBIS Companies</strong> &middot; Uganda &middot; <span data-xmas-text="Merry Christmas {year}" data-regular-text="© {year}">© <span data-year></span></span></div>
+      <div><a href="/">← Back to Home</a></div>
+    </div>
+  </footer>
+
+  <script src="/js/fx.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>

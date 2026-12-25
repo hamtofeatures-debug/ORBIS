@@ -1,0 +1,13 @@
+{
+  "name": "orbis-companies-website",
+  "version": "1.0.0",
+  "description": "ORBIS Companies full-stack website with persistent inquiries, partner intake, user accounts, and in-website Admin messaging portal.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
