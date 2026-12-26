@@ -1,0 +1,19 @@
+services:
+  orbis-web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATA_DIR: /app/data
+      # Optional: pre-create the Admin account on first boot (leave blank to use /portal first-run setup)
+      ADMIN_NAME: ""
+      ADMIN_EMAIL: ""
+      ADMIN_PASSWORD: ""
+    volumes:
+      - orbis_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  orbis_data:
